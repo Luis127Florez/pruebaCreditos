@@ -1,0 +1,95 @@
+<div class="credits-container">
+  <!-- Header -->
+  <div class="credits-header">
+    <h1>Gestion de Creditos</h1>
+    <button class="btn btn-primary" (click)="showForm.set(true)">+ Nuevo Credito</button>
+  </div>
+
+  <!-- Formulario de Crear / Editar -->
+  @if (showForm()) {
+    <div class="form-card">
+      <h2>Nuevo Credito</h2>
+      <form class="credit-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cedula">Cedula</label>
+            <input id="cedula" type="text" placeholder="Ej: 1234567890" [(ngModel)]="credit.cedula" name="cedula" />
+          </div>
+          <div class="form-group">
+            <label for="nombres">Nombres</label>
+            <input id="nombres" type="text" placeholder="Ej: Juan Carlos" [(ngModel)]="credit.nombres" name="nombres" />
+          </div>
+          <div class="form-group">
+            <label for="apellidos">Apellidos</label>
+            <input id="apellidos" type="text" placeholder="Ej: Perez Lopez" [(ngModel)]="credit.apellidos" name="apellidos" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="valorCredito">Valor del Credito</label>
+            <input id="valorCredito" type="number" placeholder="Ej: 50000" [(ngModel)]="credit.valorCredito" name="valorCredito" />
+          </div>
+          <div class="form-group">
+            <label for="plazo">Plazo (meses)</label>
+            <input id="plazo" type="number" placeholder="Ej: 12" [(ngModel)]="credit.plazo" name="plazo" />
+          </div>
+          <div class="form-group">
+            <label for="tasaInteres">Tasa de Interes (%)</label>
+            <input id="tasaInteres" type="number" placeholder="Ej: 5.5" [(ngModel)]="credit.tasaInteres" name="tasaInteres" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-success" (click)="createCredit()">Guardar</button>
+          <button type="button" class="btn btn-secondary" (click)="resetForm()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  }
+
+  <!-- Barra de busqueda -->
+  <div class="search-bar">
+    <input type="text" placeholder="Buscar por cedula o nombre..." class="search-input" />
+  </div>
+
+  <!-- Tabla de creditos -->
+  <div class="table-card">
+    <table class="credits-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Cedula</th>
+          <th>Nombres</th>
+          <th>Apellidos</th>
+          <th>Valor Credito</th>
+          <th>Plazo</th>
+          <th>Tasa Interes</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of creditList(); track item.id) {
+          <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.cedula }}</td>
+            <td>{{ item.nombres }}</td>
+            <td>{{ item.apellidos }}</td>
+            <td>{{ item.valorCredito }}</td>
+            <td>{{ item.plazo }} meses</td>
+            <td>{{ item.tasaInteres }}%</td>
+            <td class="actions">
+              <button class="btn btn-edit" title="Editar">&#9998;</button>
+              <button class="btn btn-delete" title="Eliminar">&#10006;</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Paginacion -->
+  <div class="pagination">
+    <button class="btn btn-page" disabled>&laquo; Anterior</button>
+    <span class="page-info">Pagina 1 de 3</span>
+    <button class="btn btn-page">Siguiente &raquo;</button>
+  </div>
+</div>
